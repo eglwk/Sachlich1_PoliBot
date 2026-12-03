@@ -589,13 +589,30 @@ def home():
 def start_chat():
     try:
         vp_id = create_new_chat_session()
-        save_chat_history_to_seafile([{"role": "assistant", "content": GREETING}])
-        session["chat_started_at"] = time.time()
-        return jsonify({"vp_id": vp_id, "greeting": GREETING, "time_left": MAX_CHAT_SECONDS})
-    except Exception:
-        session.clear()
-        return jsonify({"error": "Chat konnte nicht gestartet werden."}), 503
 
+        save_chat_history_to_seafile([
+            {
+                "role": "assistant",
+                "content": GREETING
+            }
+        ])
+
+        session["chat_started_at"] = time.time()
+
+        return jsonify({
+            "vp_id": vp_id,
+            "greeting": GREETING,
+            "time_left": MAX_CHAT_SECONDS
+        })
+
+    except Exception:
+        app.logger.exception("Fehler beim Chatstart")
+        session.clear()
+
+        return jsonify({
+            "error": "Chat konnte nicht gestartet werden."
+        }), 503
+        
 @app.route("/finish", methods=["POST"])
 def finish_chat():
     if "vp_id" not in session:
