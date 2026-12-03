@@ -1,0 +1,1 @@
+Flask-Projekt. Bestehende Seafile-Variablen beibehalten. SURVEY_URL auf den freigegebenen SoSci-Folgelink setzen. FLASK_SECRET_KEY sicher setzen. HTTPS erforderlich. Gesprächsdauer 390 Sekunden. Keine Anonymisierung. Vor Studienstart Seafile, parallele Sitzungen und Weiterleitung testen.\n
