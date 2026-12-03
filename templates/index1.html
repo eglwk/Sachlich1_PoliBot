@@ -14,7 +14,9 @@
 const $ = id => document.getElementById(id);
 let deadline=0, busy=false, ended=false, interval, redirectTimer;
 const surveyUrl={{ survey_url|tojson }};
-function add(role,text){const bubble=document.createElement('div');bubble.className=role==='user'?'user-message':'bot-message';bubble.textContent=text;let node=bubble;if(role!=='user'){node=document.createElement('div');node.className='bot-block';const name=document.createElement('div');name.className='bot-name';name.textContent='POLIBOT';node.append(name,bubble)}$('chat').append(node);$('chat').scrollTop=$('chat').scrollHeight;return node;}
+function add(role,text){const bubble=document.createElement('div');bubble.className=role==='user'?'user-message':'bot-message';bubble.textContent = role === 'user'
+    ? text
+    : String(text ?? '').trim();let node=bubble;if(role!=='user'){node=document.createElement('div');node.className='bot-block';const name=document.createElement('div');name.className='bot-name';name.textContent='POLIBOT';node.append(name,bubble)}$('chat').append(node);$('chat').scrollTop=$('chat').scrollHeight;return node;}
 async function post(path,body={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const d=await r.json();if(!r.ok)throw Error(d.error||'Serverfehler');return d;}
 function controls(){const disabled=busy||ended||Date.now()>=deadline;$('message').disabled=disabled;$('send').disabled=disabled;}
 function go(){if(surveyUrl)window.location.assign(surveyUrl);}
